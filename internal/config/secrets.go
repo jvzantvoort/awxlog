@@ -4,6 +4,7 @@ import (
 	"fmt"
 	"os"
 	"path/filepath"
+	"runtime"
 	"strings"
 )
 
@@ -68,7 +69,8 @@ func pathErr(err error) string {
 // literalSecretWarnings warns when the config file holds literal secrets and
 // is readable by group/others (FR-008).
 func literalSecretWarnings(file string, servers map[string]*ServerConfig) []string {
-	if file == "" {
+	// Unix permission bits are not meaningful on Windows (always 0666/0444).
+	if file == "" || runtime.GOOS == "windows" {
 		return nil
 	}
 	hasLiteral := false

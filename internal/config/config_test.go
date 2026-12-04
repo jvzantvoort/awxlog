@@ -4,6 +4,7 @@ import (
 	"errors"
 	"os"
 	"path/filepath"
+	"runtime"
 	"strings"
 	"testing"
 
@@ -131,6 +132,9 @@ func TestSecretPrecedence(t *testing.T) {
 }
 
 func TestLiteralSecretPermissionWarning(t *testing.T) {
+	if runtime.GOOS == "windows" {
+		t.Skip("Unix permission bits do not apply on Windows")
+	}
 	body := "servers:\n  a:\n    url: https://x\n    token: secret\n"
 	cfg, err := load(t, body, 0o644)
 	if err != nil {

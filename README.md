@@ -142,3 +142,7 @@ CI (`.github/workflows/ci.yml`) lints, tests on linux, macOS and windows, builds
 and runs govulncheck. Pushing a `v*` tag runs `.github/workflows/release.yml`,
 which publishes archives, deb/rpm packages, checksums and SBOMs with GoReleaser.
 The design documents are in [specs/001-awx-log-download](specs/001-awx-log-download).
+
+## License
+
+MIT. See [LICENSE](LICENSE).

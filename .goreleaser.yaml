@@ -29,6 +29,7 @@ archives:
         formats: [zip]
     name_template: "{{ .ProjectName }}_{{ .Version }}_{{ .Os }}_{{ .Arch }}"
     files:
+      - LICENSE
       - README.md
       - docs/config.example.yaml
 
@@ -48,6 +49,8 @@ nfpms:
     license: MIT
     formats: [deb, rpm]
     contents:
+      - src: LICENSE
+        dst: /usr/share/licenses/awxlog/LICENSE
       - src: docs/config.example.yaml
         dst: /usr/share/doc/awxlog/config.example.yaml
 

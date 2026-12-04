@@ -23,7 +23,7 @@ jobs:
           check-latest: true
       - run: go test -race ./...
       - uses: anchore/sbom-action/download-syft@v0
-      - uses: goreleaser/goreleaser-action@v6
+      - uses: goreleaser/goreleaser-action@v7
         with:
           distribution: goreleaser
           version: "~> v2"

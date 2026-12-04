@@ -1,0 +1,23 @@
+# build output
+/bin/
+/dist/
+*.exe
+*.test
+*.out
+coverage.out
+vendor/
+
+# local secrets / data
+*.token
+/awxlogs/
+
+# editors / OS
+.DS_Store
+Thumbs.db
+*.tmp
+*.swp
+.vscode/
+.idea/
+
+# local Claude Code settings
+.claude/settings.local.json

@@ -1,0 +1,34 @@
+{
+  "runs": [
+    {
+      "id": 7000,
+      "type": "ad_hoc_command",
+      "name": "uptime",
+      "status": "successful",
+      "started": "2026-12-03T12:00:00Z",
+      "finished": "2026-12-03T12:00:10Z",
+      "organization": null,
+      "project": null,
+      "inventory": {
+        "id": 3,
+        "name": "prod-hosts"
+      },
+      "extra_vars": "",
+      "created_by": "bob",
+      "stdout": "web1 | CHANGED | rc=0 >>\n up 3 days\n",
+      "events": [
+        {
+          "counter": 1,
+          "event": "runner_on_ok",
+          "play": "site",
+          "failed": false,
+          "event_data": {
+            "ignore_errors": false
+          },
+          "host_name": "web1",
+          "task": "command"
+        }
+      ]
+    }
+  ]
+}

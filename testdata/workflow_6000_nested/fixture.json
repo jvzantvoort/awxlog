@@ -1,0 +1,251 @@
+{
+  "runs": [
+    {
+      "id": 6000,
+      "type": "workflow_job",
+      "name": "outer",
+      "status": "successful",
+      "started": "2026-12-02T10:00:00Z",
+      "finished": "2026-12-02T11:00:00Z",
+      "organization": {
+        "id": 1,
+        "name": "Ops"
+      },
+      "template": {
+        "id": 60,
+        "name": "outer"
+      },
+      "nodes": [
+        {
+          "id": 11,
+          "job_id": 6001,
+          "name": "prep",
+          "success_nodes": [
+            12
+          ]
+        },
+        {
+          "id": 12,
+          "job_id": 6100,
+          "name": "inner"
+        }
+      ]
+    },
+    {
+      "id": 6001,
+      "type": "job",
+      "name": "prep",
+      "status": "successful",
+      "started": "2026-12-02T10:00:05Z",
+      "finished": "2026-12-02T10:05:00Z",
+      "elapsed": 12.5,
+      "organization": {
+        "id": 1,
+        "name": "Ops"
+      },
+      "project": {
+        "id": 10,
+        "name": "infra"
+      },
+      "template": {
+        "id": 101,
+        "name": "prep"
+      },
+      "inventory": {
+        "id": 3,
+        "name": "prod-hosts"
+      },
+      "extra_vars": "{\"app_version\": \"1.2.3\", \"db_password\": \"$encrypted$\"}",
+      "limit": "",
+      "created_by": "alice",
+      "stdout": "PLAY [site] ***\nTASK [Gathering Facts] ***\nok: [web1]\n# job 6001\n",
+      "host_summaries": [
+        {
+          "host_name": "web1",
+          "ok": 1,
+          "changed": 0,
+          "failures": 0,
+          "dark": 0,
+          "skipped": 0,
+          "ignored": 0,
+          "rescued": 0,
+          "processed": 1
+        },
+        {
+          "host_name": "web2",
+          "ok": 1,
+          "changed": 1,
+          "failures": 0,
+          "dark": 0,
+          "skipped": 0,
+          "ignored": 0,
+          "rescued": 0,
+          "processed": 1
+        }
+      ],
+      "events": [
+        {
+          "counter": 1,
+          "event": "playbook_on_start",
+          "play": "site",
+          "failed": false,
+          "event_data": {
+            "ignore_errors": false
+          }
+        },
+        {
+          "counter": 2,
+          "event": "runner_on_ok",
+          "play": "site",
+          "failed": false,
+          "event_data": {
+            "ignore_errors": false
+          },
+          "host_name": "web1",
+          "task": "Gathering Facts"
+        },
+        {
+          "counter": 3,
+          "event": "runner_on_ok",
+          "play": "site",
+          "failed": false,
+          "event_data": {
+            "ignore_errors": false
+          },
+          "host_name": "web2",
+          "task": "Gathering Facts"
+        },
+        {
+          "counter": 4,
+          "event": "playbook_on_stats",
+          "play": "site",
+          "failed": false,
+          "event_data": {
+            "ignore_errors": false
+          }
+        }
+      ],
+      "parent": 6000
+    },
+    {
+      "id": 6100,
+      "type": "workflow_job",
+      "name": "inner",
+      "status": "successful",
+      "started": "2026-12-02T10:10:00Z",
+      "finished": "2026-12-02T10:50:00Z",
+      "organization": {
+        "id": 1,
+        "name": "Ops"
+      },
+      "template": {
+        "id": 61,
+        "name": "inner"
+      },
+      "parent": 6000,
+      "nodes": [
+        {
+          "id": 21,
+          "job_id": 6101,
+          "name": "step"
+        }
+      ]
+    },
+    {
+      "id": 6101,
+      "type": "job",
+      "name": "step",
+      "status": "successful",
+      "started": "2026-12-02T10:10:05Z",
+      "finished": "2026-12-02T10:45:00Z",
+      "elapsed": 12.5,
+      "organization": {
+        "id": 1,
+        "name": "Ops"
+      },
+      "project": {
+        "id": 10,
+        "name": "infra"
+      },
+      "template": {
+        "id": 101,
+        "name": "step"
+      },
+      "inventory": {
+        "id": 3,
+        "name": "prod-hosts"
+      },
+      "extra_vars": "{\"app_version\": \"1.2.3\", \"db_password\": \"$encrypted$\"}",
+      "limit": "",
+      "created_by": "alice",
+      "stdout": "PLAY [site] ***\nTASK [Gathering Facts] ***\nok: [web1]\n# job 6101\n",
+      "host_summaries": [
+        {
+          "host_name": "web1",
+          "ok": 1,
+          "changed": 0,
+          "failures": 0,
+          "dark": 0,
+          "skipped": 0,
+          "ignored": 0,
+          "rescued": 0,
+          "processed": 1
+        },
+        {
+          "host_name": "web2",
+          "ok": 1,
+          "changed": 1,
+          "failures": 0,
+          "dark": 0,
+          "skipped": 0,
+          "ignored": 0,
+          "rescued": 0,
+          "processed": 1
+        }
+      ],
+      "events": [
+        {
+          "counter": 1,
+          "event": "playbook_on_start",
+          "play": "site",
+          "failed": false,
+          "event_data": {
+            "ignore_errors": false
+          }
+        },
+        {
+          "counter": 2,
+          "event": "runner_on_ok",
+          "play": "site",
+          "failed": false,
+          "event_data": {
+            "ignore_errors": false
+          },
+          "host_name": "web1",
+          "task": "Gathering Facts"
+        },
+        {
+          "counter": 3,
+          "event": "runner_on_ok",
+          "play": "site",
+          "failed": false,
+          "event_data": {
+            "ignore_errors": false
+          },
+          "host_name": "web2",
+          "task": "Gathering Facts"
+        },
+        {
+          "counter": 4,
+          "event": "playbook_on_stats",
+          "play": "site",
+          "failed": false,
+          "event_data": {
+            "ignore_errors": false
+          }
+        }
+      ],
+      "parent": 6100
+    }
+  ]
+}

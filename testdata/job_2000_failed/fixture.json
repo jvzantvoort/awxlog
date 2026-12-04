@@ -1,0 +1,145 @@
+{
+  "runs": [
+    {
+      "id": 2000,
+      "type": "job",
+      "name": "patch-db",
+      "status": "failed",
+      "started": "2026-12-03T09:00:00Z",
+      "finished": "2026-12-03T09:05:00Z",
+      "elapsed": 12.5,
+      "organization": {
+        "id": 1,
+        "name": "Ops"
+      },
+      "project": {
+        "id": 10,
+        "name": "infra"
+      },
+      "template": {
+        "id": 100,
+        "name": "patch-db"
+      },
+      "inventory": {
+        "id": 3,
+        "name": "prod-hosts"
+      },
+      "extra_vars": "{\"app_version\": \"1.2.3\", \"db_password\": \"$encrypted$\"}",
+      "limit": "",
+      "created_by": "alice",
+      "stdout": "PLAY [db] ***\nfatal: [db1]: FAILED! => {\"msg\": \"No package matching 'foo' found\"}\n",
+      "host_summaries": [
+        {
+          "host_name": "db1",
+          "ok": 1,
+          "changed": 0,
+          "failures": 1,
+          "dark": 0,
+          "skipped": 0,
+          "ignored": 0,
+          "rescued": 0,
+          "processed": 1
+        },
+        {
+          "host_name": "db2",
+          "ok": 0,
+          "changed": 0,
+          "failures": 0,
+          "dark": 1,
+          "skipped": 0,
+          "ignored": 0,
+          "rescued": 0,
+          "processed": 1
+        },
+        {
+          "host_name": "db3",
+          "ok": 1,
+          "changed": 0,
+          "failures": 0,
+          "dark": 0,
+          "skipped": 0,
+          "ignored": 0,
+          "rescued": 0,
+          "processed": 1
+        }
+      ],
+      "events": [
+        {
+          "counter": 1,
+          "event": "playbook_on_start",
+          "play": "site",
+          "failed": false,
+          "event_data": {
+            "ignore_errors": false
+          }
+        },
+        {
+          "counter": 2,
+          "event": "runner_on_failed",
+          "play": "site",
+          "failed": true,
+          "event_data": {
+            "ignore_errors": false,
+            "res": {
+              "msg": "No package matching 'foo' found"
+            }
+          },
+          "host_name": "db1",
+          "task": "Install packages",
+          "role": "common"
+        },
+        {
+          "counter": 3,
+          "event": "runner_on_unreachable",
+          "play": "site",
+          "failed": true,
+          "event_data": {
+            "ignore_errors": false,
+            "res": {
+              "msg": "ssh: connect to host db2 port 22: No route to host"
+            }
+          },
+          "host_name": "db2",
+          "task": "Gathering Facts"
+        },
+        {
+          "counter": 4,
+          "event": "runner_on_failed",
+          "play": "site",
+          "failed": true,
+          "event_data": {
+            "ignore_errors": true,
+            "res": {
+              "msg": "ignored failure"
+            }
+          },
+          "host_name": "db3",
+          "task": "Optional check"
+        },
+        {
+          "counter": 5,
+          "event": "runner_item_on_failed",
+          "play": "site",
+          "failed": true,
+          "event_data": {
+            "ignore_errors": false,
+            "res": {
+              "msg": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx"
+            }
+          },
+          "host_name": "db1",
+          "task": "Configure"
+        },
+        {
+          "counter": 6,
+          "event": "playbook_on_stats",
+          "play": "site",
+          "failed": false,
+          "event_data": {
+            "ignore_errors": false
+          }
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,305 @@
+{
+  "runs": [
+    {
+      "id": 5000,
+      "type": "workflow_job",
+      "name": "release-pipeline",
+      "status": "failed",
+      "started": "2026-12-03T10:00:00Z",
+      "finished": "2026-12-03T10:30:00Z",
+      "elapsed": 1800,
+      "organization": {
+        "id": 1,
+        "name": "Ops"
+      },
+      "template": {
+        "id": 50,
+        "name": "release-pipeline"
+      },
+      "extra_vars": "{}",
+      "nodes": [
+        {
+          "id": 1,
+          "job_id": 5001,
+          "name": "build",
+          "success_nodes": [
+            2
+          ],
+          "failure_nodes": [
+            4
+          ]
+        },
+        {
+          "id": 2,
+          "job_id": 5002,
+          "name": "deploy",
+          "success_nodes": [
+            3
+          ]
+        },
+        {
+          "id": 3,
+          "job_id": 5003,
+          "name": "verify"
+        },
+        {
+          "id": 4,
+          "job_id": 0,
+          "name": "rollback",
+          "do_not_run": true
+        }
+      ]
+    },
+    {
+      "id": 5001,
+      "type": "job",
+      "name": "build",
+      "status": "successful",
+      "started": "2026-12-03T10:00:05Z",
+      "finished": "2026-12-03T10:10:00Z",
+      "elapsed": 12.5,
+      "organization": {
+        "id": 1,
+        "name": "Ops"
+      },
+      "project": {
+        "id": 11,
+        "name": "app"
+      },
+      "template": {
+        "id": 101,
+        "name": "build"
+      },
+      "inventory": {
+        "id": 3,
+        "name": "prod-hosts"
+      },
+      "extra_vars": "{\"app_version\": \"1.2.3\", \"db_password\": \"$encrypted$\"}",
+      "limit": "",
+      "created_by": "alice",
+      "stdout": "PLAY [site] ***\nTASK [Gathering Facts] ***\nok: [web1]\n# job 5001\n",
+      "host_summaries": [
+        {
+          "host_name": "web1",
+          "ok": 1,
+          "changed": 0,
+          "failures": 0,
+          "dark": 0,
+          "skipped": 0,
+          "ignored": 0,
+          "rescued": 0,
+          "processed": 1
+        },
+        {
+          "host_name": "web2",
+          "ok": 1,
+          "changed": 1,
+          "failures": 0,
+          "dark": 0,
+          "skipped": 0,
+          "ignored": 0,
+          "rescued": 0,
+          "processed": 1
+        }
+      ],
+      "events": [
+        {
+          "counter": 1,
+          "event": "playbook_on_start",
+          "play": "site",
+          "failed": false,
+          "event_data": {
+            "ignore_errors": false
+          }
+        },
+        {
+          "counter": 2,
+          "event": "runner_on_ok",
+          "play": "site",
+          "failed": false,
+          "event_data": {
+            "ignore_errors": false
+          },
+          "host_name": "web1",
+          "task": "Gathering Facts"
+        },
+        {
+          "counter": 3,
+          "event": "runner_on_ok",
+          "play": "site",
+          "failed": false,
+          "event_data": {
+            "ignore_errors": false
+          },
+          "host_name": "web2",
+          "task": "Gathering Facts"
+        },
+        {
+          "counter": 4,
+          "event": "playbook_on_stats",
+          "play": "site",
+          "failed": false,
+          "event_data": {
+            "ignore_errors": false
+          }
+        }
+      ],
+      "parent": 5000
+    },
+    {
+      "id": 5002,
+      "type": "job",
+      "name": "deploy",
+      "status": "successful",
+      "started": "2026-12-03T10:10:05Z",
+      "finished": "2026-12-03T10:20:00Z",
+      "elapsed": 12.5,
+      "organization": {
+        "id": 1,
+        "name": "Ops"
+      },
+      "project": {
+        "id": 10,
+        "name": "infra"
+      },
+      "template": {
+        "id": 102,
+        "name": "deploy"
+      },
+      "inventory": {
+        "id": 3,
+        "name": "prod-hosts"
+      },
+      "extra_vars": "{\"app_version\": \"1.2.3\", \"db_password\": \"$encrypted$\"}",
+      "limit": "",
+      "created_by": "alice",
+      "stdout": "PLAY [site] ***\nTASK [Gathering Facts] ***\nok: [web1]\n# job 5002\n",
+      "host_summaries": [
+        {
+          "host_name": "web1",
+          "ok": 1,
+          "changed": 0,
+          "failures": 0,
+          "dark": 0,
+          "skipped": 0,
+          "ignored": 0,
+          "rescued": 0,
+          "processed": 1
+        },
+        {
+          "host_name": "web2",
+          "ok": 1,
+          "changed": 1,
+          "failures": 0,
+          "dark": 0,
+          "skipped": 0,
+          "ignored": 0,
+          "rescued": 0,
+          "processed": 1
+        }
+      ],
+      "events": [
+        {
+          "counter": 1,
+          "event": "playbook_on_start",
+          "play": "site",
+          "failed": false,
+          "event_data": {
+            "ignore_errors": false
+          }
+        },
+        {
+          "counter": 2,
+          "event": "runner_on_ok",
+          "play": "site",
+          "failed": false,
+          "event_data": {
+            "ignore_errors": false
+          },
+          "host_name": "web1",
+          "task": "Gathering Facts"
+        },
+        {
+          "counter": 3,
+          "event": "runner_on_ok",
+          "play": "site",
+          "failed": false,
+          "event_data": {
+            "ignore_errors": false
+          },
+          "host_name": "web2",
+          "task": "Gathering Facts"
+        },
+        {
+          "counter": 4,
+          "event": "playbook_on_stats",
+          "play": "site",
+          "failed": false,
+          "event_data": {
+            "ignore_errors": false
+          }
+        }
+      ],
+      "parent": 5000
+    },
+    {
+      "id": 5003,
+      "type": "job",
+      "name": "verify",
+      "status": "failed",
+      "started": "2026-12-03T10:20:05Z",
+      "finished": "2026-12-03T10:30:00Z",
+      "elapsed": 12.5,
+      "organization": {
+        "id": 1,
+        "name": "Ops"
+      },
+      "project": {
+        "id": 10,
+        "name": "infra"
+      },
+      "template": {
+        "id": 103,
+        "name": "verify"
+      },
+      "inventory": {
+        "id": 3,
+        "name": "prod-hosts"
+      },
+      "extra_vars": "{\"app_version\": \"1.2.3\", \"db_password\": \"$encrypted$\"}",
+      "limit": "",
+      "created_by": "alice",
+      "stdout": "PLAY [site] ***\nTASK [Gathering Facts] ***\nok: [web1]\n# job 5003\n",
+      "host_summaries": [
+        {
+          "host_name": "web1",
+          "ok": 1,
+          "changed": 0,
+          "failures": 1,
+          "dark": 0,
+          "skipped": 0,
+          "ignored": 0,
+          "rescued": 0,
+          "processed": 1
+        }
+      ],
+      "events": [
+        {
+          "counter": 1,
+          "event": "runner_on_failed",
+          "play": "site",
+          "failed": true,
+          "event_data": {
+            "ignore_errors": false,
+            "res": {
+              "msg": "HTTP 500"
+            }
+          },
+          "host_name": "web1",
+          "task": "Smoke test"
+        }
+      ],
+      "parent": 5000
+    }
+  ]
+}

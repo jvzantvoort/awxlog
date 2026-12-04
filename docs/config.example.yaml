@@ -1,0 +1,38 @@
+# awxlog configuration: $XDG_CONFIG_HOME/awxlog/config.yaml (or ~/.config/awxlog/config.yaml)
+# Precedence: flags > AWXLOG_* environment > this file > defaults.
+# Keep secrets out of this file where possible (token_env / token_file / password_env).
+# Server names are the top folder of the download tree; they are case-insensitive
+# (stored lower-case) and must match ^[A-Za-z0-9._-]+$.
+
+output_dir: ~/awxlogs          # root of the download tree
+concurrency: 4                 # top-level runs fetched in parallel
+log_level: info
+
+servers:
+  awx-prod:
+    url: https://awx.example.internal
+    type: awx                  # awx | aap | ascender | auto (default)
+    token_env: AWX_PROD_TOKEN  # read the token from this environment variable
+    ca_file: /etc/pki/tls/certs/internal-ca.pem
+
+  aap-acc:
+    url: https://aap-acc.example.internal
+    type: aap
+    # api_path: /api/controller/v2/   # optional; detected automatically
+    token_file: ~/.config/awxlog/aap-acc.token
+    retries: 8                 # default 5
+    retry_wait: 2s             # base of the exponential backoff, default 1s
+    timeout: 120s              # per request / idle stream timeout, default 60s
+
+  lab-ascender:
+    url: https://10.0.0.15
+    type: ascender
+    username: admin
+    password_env: LAB_PASSWORD
+    insecure_skip_verify: true # self-signed lab certificate; warned about on every run
+    proxy: http://proxy.example.internal:3128
+
+  old-awx:
+    url: https://old-awx.example.internal
+    token_env: OLD_AWX_TOKEN
+    enabled: false             # skipped unless named with -s

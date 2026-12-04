@@ -1,0 +1,70 @@
+version: 2
+
+project_name: awxlog
+
+before:
+  hooks:
+    - go mod tidy
+
+builds:
+  - id: awxlog
+    main: .
+    binary: awxlog
+    env:
+      - CGO_ENABLED=0
+    goos: [linux, darwin, windows]
+    goarch: [amd64, arm64]
+    flags: [-trimpath]
+    ldflags:
+      - -s -w
+      - -X github.com/jvzantvoort/awxlog/internal/version.Version={{ .Version }}
+      - -X github.com/jvzantvoort/awxlog/internal/version.Commit={{ .ShortCommit }}
+      - -X github.com/jvzantvoort/awxlog/internal/version.Date={{ .Date }}
+
+archives:
+  - id: default
+    formats: [tar.gz]
+    format_overrides:
+      - goos: windows
+        formats: [zip]
+    name_template: "{{ .ProjectName }}_{{ .Version }}_{{ .Os }}_{{ .Arch }}"
+    files:
+      - README.md
+      - docs/config.example.yaml
+
+checksum:
+  name_template: checksums.txt
+
+sboms:
+  - artifacts: archive
+
+nfpms:
+  - id: packages
+    package_name: awxlog
+    vendor: jvzantvoort
+    homepage: https://github.com/jvzantvoort/awxlog
+    maintainer: jvzantvoort
+    description: Download job and workflow logs from AWX, AAP and Ascender
+    license: MIT
+    formats: [deb, rpm]
+    contents:
+      - src: docs/config.example.yaml
+        dst: /usr/share/doc/awxlog/config.example.yaml
+
+changelog:
+  sort: asc
+  use: github
+  groups:
+    - title: Features
+      regexp: '^.*?feat(\(.+\))??!?:.+$'
+      order: 0
+    - title: Bug fixes
+      regexp: '^.*?fix(\(.+\))??!?:.+$'
+      order: 1
+    - title: Other
+      order: 999
+  filters:
+    exclude:
+      - '^docs:'
+      - '^test:'
+      - '^chore\(deps\):'

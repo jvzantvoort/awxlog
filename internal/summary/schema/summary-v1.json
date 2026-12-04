@@ -1,0 +1,93 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/jvzantvoort/awxlog/schemas/summary-v1.json",
+  "title": "awxlog run summary (summary.json)",
+  "description": "Written to every run folder. The fields are identical for AWX, AAP and Ascender (FR-016).",
+  "type": "object",
+  "required": [
+    "schema_version", "server", "server_type", "id", "kind", "name", "status", "final",
+    "organization", "project", "template", "started", "finished", "elapsed_seconds",
+    "top_level_id", "parent_workflow_id", "failed_hosts", "unreachable_hosts", "failed_tasks",
+    "targets", "downloaded_at", "tool_version"
+  ],
+  "properties": {
+    "schema_version": { "const": 1 },
+    "server": { "type": "string", "description": "Configured server name (the top folder)" },
+    "server_type": { "enum": ["awx", "aap", "ascender", "unknown"] },
+    "server_version": { "type": ["string", "null"] },
+    "id": { "type": "integer" },
+    "kind": { "enum": ["job", "workflow_job", "ad_hoc_command", "project_update", "inventory_update", "system_job"] },
+    "name": { "type": "string" },
+    "status": { "type": "string" },
+    "final": { "type": "boolean" },
+    "organization": { "$ref": "#/$defs/named" },
+    "project": { "$ref": "#/$defs/named" },
+    "template": { "$ref": "#/$defs/named" },
+    "inventory": { "$ref": "#/$defs/named" },
+    "limit": { "type": ["string", "null"] },
+    "launch_type": { "type": ["string", "null"] },
+    "launched_by": { "type": ["string", "null"] },
+    "started": { "type": ["string", "null"], "format": "date-time" },
+    "finished": { "type": ["string", "null"], "format": "date-time" },
+    "elapsed_seconds": { "type": ["number", "null"] },
+    "top_level_id": { "type": "integer" },
+    "parent_workflow_id": { "type": ["integer", "null"] },
+    "host_counts": {
+      "type": "object",
+      "properties": {
+        "ok": { "type": "integer" }, "changed": { "type": "integer" }, "failed": { "type": "integer" },
+        "unreachable": { "type": "integer" }, "skipped": { "type": "integer" }
+      }
+    },
+    "failed_hosts": { "type": "array", "items": { "type": "string" } },
+    "unreachable_hosts": { "type": "array", "items": { "type": "string" } },
+    "failed_tasks": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["host", "task"],
+        "properties": {
+          "host": { "type": "string" },
+          "task": { "type": "string" },
+          "play": { "type": ["string", "null"] },
+          "role": { "type": ["string", "null"] },
+          "event": { "type": "string" },
+          "msg": { "type": ["string", "null"], "maxLength": 500 }
+        }
+      }
+    },
+    "children": {
+      "description": "Only for workflow_job: one entry per workflow node",
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["node_id", "job_id", "kind", "status"],
+        "properties": {
+          "node_id": { "type": "integer" },
+          "job_id": { "type": ["integer", "null"] },
+          "kind": { "type": ["string", "null"] },
+          "name": { "type": ["string", "null"] },
+          "status": { "type": "string", "description": "Remote status, or 'not_run'" },
+          "project": { "$ref": "#/$defs/named" },
+          "path": { "type": ["string", "null"], "description": "Folder relative to this summary" }
+        }
+      }
+    },
+    "targets": {
+      "type": "object",
+      "required": ["present", "missing"],
+      "properties": {
+        "present": { "type": "array", "items": { "type": "string" } },
+        "missing": { "type": "array", "items": { "type": "string" } }
+      }
+    },
+    "downloaded_at": { "type": "string", "format": "date-time" },
+    "tool_version": { "type": "string" }
+  },
+  "$defs": {
+    "named": {
+      "type": ["object", "null"],
+      "properties": { "id": { "type": "integer" }, "name": { "type": "string" } }
+    }
+  }
+}

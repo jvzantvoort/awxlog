@@ -1,0 +1,99 @@
+{
+  "runs": [
+    {
+      "id": 1234,
+      "type": "job",
+      "name": "deploy-web",
+      "status": "successful",
+      "started": "2026-12-03T08:00:00Z",
+      "finished": "2026-12-03T08:01:00Z",
+      "elapsed": 12.5,
+      "organization": {
+        "id": 1,
+        "name": "Ops"
+      },
+      "project": {
+        "id": 10,
+        "name": "infra"
+      },
+      "template": {
+        "id": 134,
+        "name": "deploy-web"
+      },
+      "inventory": {
+        "id": 3,
+        "name": "prod-hosts"
+      },
+      "extra_vars": "{\"app_version\": \"1.2.3\", \"db_password\": \"$encrypted$\"}",
+      "limit": "",
+      "created_by": "alice",
+      "stdout": "PLAY [site] ***\nTASK [Gathering Facts] ***\nok: [web1]\n# job 1234\n",
+      "host_summaries": [
+        {
+          "host_name": "web1",
+          "ok": 1,
+          "changed": 0,
+          "failures": 0,
+          "dark": 0,
+          "skipped": 0,
+          "ignored": 0,
+          "rescued": 0,
+          "processed": 1
+        },
+        {
+          "host_name": "web2",
+          "ok": 1,
+          "changed": 1,
+          "failures": 0,
+          "dark": 0,
+          "skipped": 0,
+          "ignored": 0,
+          "rescued": 0,
+          "processed": 1
+        }
+      ],
+      "events": [
+        {
+          "counter": 1,
+          "event": "playbook_on_start",
+          "play": "site",
+          "failed": false,
+          "event_data": {
+            "ignore_errors": false
+          }
+        },
+        {
+          "counter": 2,
+          "event": "runner_on_ok",
+          "play": "site",
+          "failed": false,
+          "event_data": {
+            "ignore_errors": false
+          },
+          "host_name": "web1",
+          "task": "Gathering Facts"
+        },
+        {
+          "counter": 3,
+          "event": "runner_on_ok",
+          "play": "site",
+          "failed": false,
+          "event_data": {
+            "ignore_errors": false
+          },
+          "host_name": "web2",
+          "task": "Gathering Facts"
+        },
+        {
+          "counter": 4,
+          "event": "playbook_on_stats",
+          "play": "site",
+          "failed": false,
+          "event_data": {
+            "ignore_errors": false
+          }
+        }
+      ]
+    }
+  ]
+}

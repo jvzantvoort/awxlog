@@ -37,8 +37,10 @@ func ListInWindow(ctx context.Context, c *awx.Client, q Query) ([]awx.UnifiedJob
 	if len(types) == 0 {
 		types = []string{awx.KindJob, awx.KindWorkflowJob}
 	}
+	// AWX maps `type` on unified_jobs to the polymorphic model and accepts a
+	// comma-separated list; `type__in` is silently ignored and matches nothing.
 	v := url.Values{
-		"type__in":   {strings.Join(types, ",")},
+		"type":       {strings.Join(types, ",")},
 		by + "__gte": {q.Since.UTC().Format(time.RFC3339)},
 		by + "__lt":  {q.Until.UTC().Format(time.RFC3339)},
 		"order_by":   {"id"},

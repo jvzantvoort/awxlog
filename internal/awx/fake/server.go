@@ -275,6 +275,11 @@ func (s *Server) runResource(w http.ResponseWriter, r *http.Request, run *Run, s
 			http.Error(w, "fake only supports txt_download", http.StatusBadRequest)
 			return
 		}
+		// Like AWX: the text renderer is not acceptable to a JSON-only client.
+		if a := r.Header.Get("Accept"); a == "application/json" {
+			http.Error(w, "Could not satisfy the request Accept header.", http.StatusNotAcceptable)
+			return
+		}
 		w.Header().Set("Content-Type", "text/plain")
 		if run.StdoutFunc != nil {
 			fn := run.StdoutFunc
@@ -400,8 +405,13 @@ func (s *Server) nodeJSON(wf *Run, n Node) map[string]any {
 }
 
 func (s *Server) filterUnified(q url.Values) []any {
+	// Mirror real AWX: `type` takes a comma-separated list, while `type__in`
+	// on the computed type field matches nothing.
+	if q.Get("type__in") != "" {
+		return nil
+	}
 	types := map[string]bool{}
-	for _, t := range strings.Split(q.Get("type__in"), ",") {
+	for _, t := range strings.Split(q.Get("type"), ",") {
 		if t != "" {
 			types[t] = true
 		}

@@ -2,6 +2,7 @@ package cmd
 
 import (
 	"context"
+	"strings"
 	"sync"
 	"time"
 
@@ -125,7 +126,8 @@ func (a *app) plan(ctx context.Context, clients []*awx.Client, q resolve.Query, 
 			for _, e := range errs {
 				rep.Add(c.Name, report.RunEntry{ID: e.ID, Kind: e.Kind, Outcome: store.Failed, Error: e.Err.Error()})
 			}
-			a.log.Info("window resolved", "server", c.Name, "matched", len(items), "top_level_runs", len(tops))
+			a.log.Info("window resolved", "server", c.Name, "since", q.Since.Format(time.RFC3339), "until", q.Until.Format(time.RFC3339),
+				"by", q.By, "types", strings.Join(q.Types, ","), "matched", len(items), "top_level_runs", len(tops))
 			f := fetch.New(c, opt)
 			mu.Lock()
 			for _, t := range tops {

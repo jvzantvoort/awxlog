@@ -82,7 +82,9 @@ type authTransport struct {
 func (a *authTransport) RoundTrip(req *http.Request) (*http.Response, error) {
 	r := req.Clone(req.Context())
 	r.Header.Set("User-Agent", a.ua)
-	r.Header.Set("Accept", "application/json")
+	if r.Header.Get("Accept") == "" {
+		r.Header.Set("Accept", "application/json")
+	}
 	if r.URL.Host == a.host {
 		switch {
 		case a.creds.Token != "":

@@ -152,15 +152,22 @@ func (c *Client) resolve(p string, q url.Values) (*url.URL, error) {
 }
 
 // send performs one GET and converts transport/HTTP errors.
-func (c *Client) send(ctx context.Context, u *url.URL) (*http.Response, time.Duration, error) {
+// accept "" means application/json.
+func (c *Client) send(ctx context.Context, u *url.URL, accept string) (*http.Response, time.Duration, error) {
 	req, err := http.NewRequestWithContext(ctx, http.MethodGet, u.String(), nil)
 	if err != nil {
 		return nil, 0, err
 	}
+	if accept != "" {
+		req.Header.Set("Accept", accept)
+	}
+	start := time.Now()
 	resp, err := c.http.Do(req)
 	if err != nil {
+		c.log.Debug("GET failed", "server", c.Name, "url", u.String(), "error", err.Error())
 		return nil, 0, asTLSError(c.Name, err)
 	}
+	c.log.Debug("GET", "server", c.Name, "url", u.String(), "status", resp.StatusCode, "duration", time.Since(start).Round(time.Millisecond).String())
 	if resp.StatusCode/100 != 2 {
 		wait, _ := retryAfter(resp.Header)
 		body, _ := io.ReadAll(io.LimitReader(resp.Body, 512))
@@ -189,7 +196,7 @@ func (c *Client) getJSONRaw(ctx context.Context, p string, q url.Values, out any
 	err = c.withRetry(ctx, u.Path, func() (time.Duration, error) {
 		rctx, cancel := context.WithTimeout(ctx, c.timeout)
 		defer cancel()
-		resp, wait, err := c.send(rctx, u)
+		resp, wait, err := c.send(rctx, u, "")
 		if err != nil {
 			return wait, err
 		}
@@ -225,7 +232,9 @@ func (c *Client) GetStream(ctx context.Context, p string, q url.Values) (io.Read
 	var body io.ReadCloser
 	err = c.withRetry(ctx, u.Path, func() (time.Duration, error) {
 		sctx, cancel := context.WithCancel(ctx)
-		resp, wait, err := c.send(sctx, u)
+		// Streams are raw downloads (e.g. stdout txt_download): AWX answers
+		// 406 Not Acceptable when only application/json is accepted.
+		resp, wait, err := c.send(sctx, u, "*/*")
 		if err != nil {
 			cancel()
 			return wait, err
